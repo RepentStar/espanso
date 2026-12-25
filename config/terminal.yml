@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/config.schema.json
+
+# 终端类应用使用剪贴板粘贴，降低逐键输入丢字符和中文输入法拦截的概率
+# 在目标终端里输入 #pdetect# 可查看 espanso 实际检测到的进程路径
+filter_exec: WindowsTerminal\.exe|wezterm-gui\.exe|alacritty\.exe|mintty\.exe
+backend: clipboard

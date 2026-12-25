@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/config.schema.json
+
+# 搜索栏快捷键（保留默认 ALT+Space 给窗口菜单）
+search_shortcut: ALT+SHIFT+SPACE
+
+# 关闭双击修饰键启停 espanso，避免日常使用 Alt/Ctrl 时误触
+toggle_key: OFF
+
+# 剪贴板粘贴注入后恢复原剪贴板内容
+preserve_clipboard: true
+
+# 正则触发缓冲区长度（默认 30，正则捕获较长时留出余量）
+max_regex_buffer_size: 50

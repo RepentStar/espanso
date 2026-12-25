@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  - trigger: ":mmd"
+    replace: |
+      ```mermaid
+      $|$flowchart TD
+      ```
+    label: Mermaid 代码块
+    search_terms: ["mermaid", "流程图", "代码块"]
+
+  - trigger: ":front"
+    replace: |
+      ---
+      title: {{title}}
+      date: {{d}}
+      tags: []
+      ---
+      $|$正文
+    label: Markdown Front Matter
+    search_terms: ["frontmatter", "元信息", "头部"]
+    vars:
+      - name: title
+        type: echo
+        params: { echo: "标题" }
+      - name: d
+        type: date
+        params: { format: "%Y-%m-%d" }
+
+  - trigger: ":qclip"
+    replace: "> {{c}}"
+    label: 将剪贴板内容插入为引用块
+    search_terms: ["引用", "剪贴板", "quote"]
+    vars:
+      - name: c
+        type: clipboard
+
+  - trigger: ":mail"
+    replace: |
+      主题：{{form.subject}}
+
+      你好，
+
+      {{form.body}}
+
+      祝好
+    label: 邮件模板表单
+    search_terms: ["邮件", "email", "表单"]
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |
+            主题：[[subject]]
+            正文：
+            [[body]]
+          fields:
+            body:
+              multiline: true

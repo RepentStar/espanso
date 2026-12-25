@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # --- 日期时间（ISO 格式） ---
+  - triggers: [":date", ":day"]
+    replace: "{{d}}"
+    label: 今天日期 (YYYY-MM-DD)
+    search_terms: ["日期", "今天", "date"]
+    vars:
+      - name: d
+        type: date
+        params: { format: "%Y-%m-%d" }
+
+  - trigger: ":time"
+    replace: "{{t}}"
+    label: 当前时间 (HH:MM)
+    search_terms: ["时间", "time"]
+    vars:
+      - name: t
+        type: date
+        params: { format: "%H:%M" }
+
+  - trigger: ":now"
+    replace: "{{n}}"
+    label: 当前日期和时间
+    search_terms: ["现在", "时间戳", "now"]
+    vars:
+      - name: n
+        type: date
+        params: { format: "%Y-%m-%d %H:%M" }
+
+  - trigger: ":tom"
+    replace: "{{d}}"
+    label: 明天日期
+    search_terms: ["明天", "tomorrow"]
+    vars:
+      - name: d
+        type: date
+        params: { format: "%Y-%m-%d", offset: 86400 }
+
+  - trigger: ":yest"
+    replace: "{{d}}"
+    label: 昨天日期
+    search_terms: ["昨天", "yesterday"]
+    vars:
+      - name: d
+        type: date
+        params: { format: "%Y-%m-%d", offset: -86400 }
+
+  # --- Python 直调动态生成（约 50ms，避开 PowerShell 冷启动） ---
+  - trigger: ":uuid"
+    replace: "{{u}}"
+    label: 生成小写 UUID
+    search_terms: ["uuid", "guid"]
+    vars:
+      - name: u
+        type: script
+        params:
+          args: ["python", "-c", "import uuid;print(uuid.uuid4())"]
+
+  - trigger: ":pw"
+    replace: "{{p}}"
+    label: 生成20位随机密码
+    search_terms: ["密码", "password"]
+    vars:
+      - name: p
+        type: script
+        params:
+          args: ["python", "-c", "import secrets,string;print(''.join(secrets.choice(string.ascii_letters+string.digits) for _ in range(20)))"]
+
+  # --- 正则带参数：:h1 ~ :h6 展开为 1~6 个 #（命名组通过环境变量 ESPANSO_N 传入） ---
+  - regex: ":h(?P<n>[1-6])"
+    replace: "{{out}}"
+    vars:
+      - name: out
+        type: script
+        params:
+          args: ["python", "-c", "import os;print('#' * int(os.environ['ESPANSO_N']))"]
+
+  # --- 分隔线与签名 ---
+  - trigger: ":hr"
+    replace: "--------------------"
+    label: 长分隔线
+    search_terms: ["分隔线", "分割线"]
+
+  # 同名触发词自动弹出选择列表
+  - trigger: ":sig"
+    replace: "Best regards,\nRepentStar"
+    label: 英文签名
+    search_terms: ["签名", "英文"]
+  - trigger: ":sig"
+    replace: "祝好，\nRepentStar"
+    label: 中文签名
+    search_terms: ["签名", "中文"]

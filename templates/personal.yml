@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+# 用法：复制本文件为同目录下的 personal.yml，填入真实信息
+# personal.yml 已加入 .gitignore，默认不进入 Git 提交
+
+matches:
+  - trigger: ":email"
+    replace: "your.name@example.com"
+    label: 常用邮箱
+    search_terms: ["邮箱", "email"]
+
+  - trigger: ":tel"
+    replace: "13800000000"
+    label: 手机号码
+    search_terms: ["电话", "手机", "phone"]
+
+  - trigger: ":addr"
+    replace: "省市区街道详细地址"
+    label: 常用地址
+    search_terms: ["地址", "address"]
