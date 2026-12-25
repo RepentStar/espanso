@@ -11,3 +11,6 @@ preserve_clipboard: true
 
 # 正则触发缓冲区长度（默认 30，正则捕获较长时留出余量）
 max_regex_buffer_size: 50
+
+# 不过滤无明确 HID 来源的按键，避免非标准键盘/映射工具的按键被忽略导致无法触发
+win32_exclude_orphan_events: false
