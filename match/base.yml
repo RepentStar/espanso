@@ -58,7 +58,7 @@ matches:
         params:
           args: ["python", "-c", "import uuid;print(uuid.uuid4())"]
 
-  - trigger: ":pw"
+  - trigger: ":passw"
     replace: "{{p}}"
     label: 生成20位随机密码
     search_terms: ["密码", "password"]
